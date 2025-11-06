@@ -1,0 +1,86 @@
+Paso a paso en Jenkins
+1. Entrar al Jenkins remoto
+
+Abre http://107.23.149.131:8080/
+.
+
+Usuario: odieste
+
+Contraseña: 3.1415
+
+(La primera vez puede tardar unos segundos en cargar el panel).
+
+2. Crear un nuevo job (proyecto)
+
+En la pantalla principal, haz clic en “New Item” (o “Nuevo Item” si está en español).
+
+Escribe como nombre de proyecto el nombre exacto de tu repositorio Git (por ejemplo, PROF-2025-integrador-1).
+
+Selecciona el tipo “Maven project”.
+
+Clic en OK.
+
+3. Configurar el repositorio Git
+
+En la configuración del proyecto:
+
+Git Repository URL: pon la URL HTTPS de tu fork en GitHub, por ejemplo:
+
+https://github.com/<tu_usuario>/PROF-2025-integrador-1.git
+
+
+Si el repo es público, Jenkins lo clonará directamente.
+Si es privado, tendrás que añadir tus credenciales (desde Add → Username and Password).
+
+Branch Specifier:
+
+*/main
+
+
+o la rama que estés usando.
+
+4. Configurar el build
+
+En el apartado “Build”, Jenkins te pedirá el comando Maven a ejecutar.
+Ahí pon:
+
+Goals: clean test
+
+
+O si quieres que se vea el informe de cobertura también:
+
+Goals: clean verify
+
+5. (Opcional) Configurar JDK y Maven
+
+En la sección “Build Environment” o “Maven Version”:
+
+Asegúrate de que usa JDK 17 (no 8 ni 11).
+
+Selecciona la versión de Maven instalada (si aparece en la lista, por ejemplo Maven 3.9.x).
+
+6. Guardar y ejecutar
+
+Pulsa Save.
+
+Luego clic en “Build Now”.
+
+Verás en el panel izquierdo una bolita azul o roja:
+
+Azul → Build correcto.
+
+Roja → Falló (puede ser por test fallido o error de compilación).
+
+Puedes hacer clic en el número de build → Console Output para ver la traza completa (idéntica a lo que verías con mvn test en terminal).
+
+7. Qué se considera éxito aquí
+
+El examen dice “no importa que falle por un test”, así que solo necesitas que:
+
+Jenkins clone el repo correctamente.
+
+Ejecute Maven.
+
+Muestre en la consola que corrió los tests (aunque alguno falle).
+
+Con eso, el ejercicio está cumplido.

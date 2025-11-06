@@ -67,5 +67,6 @@ class CuentaBancariaTest {
         c.addOperacion(op(2L, -10.0));  // dejaría saldo -5
         assertThrows(SaldoNegativoException.class, c::getSaldoActual);
     }
+
 }
 
