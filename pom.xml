@@ -61,7 +61,58 @@
           <useModulePath>false</useModulePath>
         </configuration>
       </plugin>
-    </plugins>
+    
+    
+    <!-- JaCoCo plugin -->
+	<plugin>
+	  <groupId>org.jacoco</groupId>
+	  <artifactId>jacoco-maven-plugin</artifactId>
+	  <version>0.8.12</version>
+	
+	  <executions>
+	    <!-- Inserta el agente de JaCoCo al ejecutar los tests -->
+	    <execution>
+	      <id>prepare-agent</id>
+	      <goals>
+	        <goal>prepare-agent</goal>
+	      </goals>
+	    </execution>
+	
+	    <!-- Genera el informe tras ejecutar los tests -->
+	    <execution>
+	      <id>report</id>
+	      <phase>verify</phase>
+	      <goals>
+	        <goal>report</goal>
+	      </goals>
+	    </execution>
+	
+	    <!-- Verifica la cobertura y falla el build si es menor del 100% -->
+	    <execution>
+	      <id>check</id>
+	      <phase>verify</phase>
+	      <goals>
+	        <goal>check</goal>
+	      </goals>
+	      <configuration>
+	        <rules>
+	          <rule>
+	            <element>METHOD</element>
+	            <limits>
+	              <limit>
+	                <counter>BRANCH</counter>
+	                <value>COVEREDRATIO</value>
+	                <minimum>1.0</minimum>
+	              </limit>
+	            </limits>
+	          </rule>
+	        </rules>
+	      </configuration>
+	    </execution>
+	  </executions>
+	</plugin>
+	</plugins>
+
   </build>
 
 </project>
